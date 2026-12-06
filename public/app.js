@@ -1,43 +1,64 @@
 const $=s=>document.querySelector(s),db=window.publicCatalog;
 const views={mapbox:["Mapbox","全球标注"],amap:["高德地图","街区路网"],esri:["Esri","卫星影像"]};
-const states={scheduled:"已定档",completed:"已结束",rescheduled:"已改期",cancelled:"已取消",postponed:"已延期"};
+const unlocated={id:"unlocated",name:"未标注城市",time_zone:"Asia/Shanghai"};
+const states={ongoing:"进行中",scheduled:"已定档",completed:"已结束",rescheduled:"已改期",cancelled:"已取消",postponed:"已延期"};
 const types={concert:"音乐会",premiere:"首映",screening:"展映",meetup:"见面会",appearance:"公开活动",other_public:"其他活动",person:"艺人",group:"团体",work:"作品"};
 const get=(table,id)=>db[table].find(v=>v.id===id);
 function node(tag,txt,cls){const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
 function button(txt,fn,cls){const b=node("button",txt,cls);b.onclick=fn;return b}
 function safeUrl(v){try{const u=new URL(v);return ["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}}
-function imageFor(e){const url=e.image?.rights&&safeUrl(e.image.url);if(url){const img=node("img");img.alt=e.title;img.src=url;img.onerror=()=>img.remove();return img}}
+function imageFor(event){
+ const img=node("img");
+ img.alt=event.title+"封面";
+ img.decoding="async";
+ if(event.cover){
+  // The shared preview sheet is loaded once, when the first poster is requested.
+  const usePreview=()=>{img.src=window.activityCoverPreviews?.[event.cover] || event.cover};
+  if(window.activityCoverPreviews)usePreview();
+  else script("public/covers.js").then(usePreview,()=>{img.src=event.cover});
+ }else{
+  const url=event.image?.rights&&safeUrl(event.image.url);
+  if(!url)return;
+  img.src=url;
+ }
+ img.onerror=()=>img.remove();
+ return img;
+}
 const normalize=s=>String(s||"").normalize("NFKC").trim().toLowerCase().replace(/\s+/g," ");
 let subject="",chosen="",details=false,groups=[],pins=[],session=0,zoom=worldZoom(),loading=null,prior=null;
 function todayIn(city){const parts=new Intl.DateTimeFormat("en",{timeZone:city.time_zone,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts();const val=k=>parts.find(p=>p.type===k).value;return val("year")+"-"+val("month")+"-"+val("day")}
 function matches(e,city){
  if(subject&&!e.subject_ids.includes(subject)||$("#status").value&&e.status!==$("#status").value)return false;
  const w=$("#window").value;if(w==="all")return true;
- const days=(Date.parse(e.schedule.local_date)-Date.parse(todayIn(city)))/86400000;
- if(w==="default")return days>=-7&&days<=30;
- return w==="month"?days>=0&&days<=30:days>=-6&&days<=0;
+ const today=Date.parse(todayIn(e.time_zone?e:city));
+ const days=(Date.parse(e.schedule.local_date)-today)/86400000;
+ const last=(Date.parse(e.schedule.end_date||e.schedule.local_date)-today)/86400000;
+ if(w==="default")return last>=-7&&days<=30;
+ return w==="month"?last>=0&&days<=30:last>=-6&&days<=0;
 }
 function render(){
  groups=db.cities.map(c=>({c,events:db.events.filter(e=>e.city_id===c.id&&matches(e,c)).sort((a,b)=>(a.schedule.local_date||"9999").localeCompare(b.schedule.local_date||"9999"))})).filter(g=>g.events.length);
  $("#selected").replaceChildren();if(subject)$("#selected").append(button(get("subjects",subject).name+" ×",()=>{subject="";render()},"tag"));
  const list=$("#list");list.replaceChildren();
- const selected=chosen&&get("cities",chosen);
+ const withoutCity=db.events.filter(e=>!e.city_id&&matches(e,unlocated));
+ const selected=chosen===unlocated.id?unlocated:get("cities",chosen);
  if(selected){
   list.append(button("‹  全部城市",()=>{location.hash="";},"back"),node("h2",selected.name));
-  const ev=groups.find(g=>g.c.id===chosen)?.events||[];
-  if(!details){list.append(node("p",selected.boundary?.scope||"暂无城市轮廓","meta"),button("查看活动（"+ev.length+"）",()=>route(chosen,true),"action"))}
+  const ev=selected===unlocated?withoutCity:groups.find(g=>g.c.id===chosen)?.events||[];
+  if(!details&&selected!==unlocated){list.append(node("p",selected.boundary?.scope||"暂无城市轮廓","meta"),button("查看活动（"+ev.length+"）",()=>route(chosen,true),"action"))}
   else{
    const venues=new Map();for(const e of ev){const id=e.venue_id||"";if(!venues.has(id))venues.set(id,[]);venues.get(id).push(e)}
    if(!venues.size)list.append(node("p","没有匹配活动","meta"));
-   for(const [id,events] of venues){list.append(node("h3",get("venues",id)?.name||"场馆待公布"));for(const e of events){
-    const a=node("article",null,"detail");a.append(node("small",[types[e.type]||e.type,states[e.status]].join(" · ")),node("h3",e.title),node("p",[e.schedule.local_date||"日期待定",e.schedule.local_time||"时间待公布"].join("  ")),node("small",e.subject_ids.map(i=>get("subjects",i)?.name).filter(Boolean).join("、")));
+   for(const [id,events] of venues){if(selected!==unlocated)list.append(node("h3",get("venues",id)?.name||"场馆待公布"));for(const e of events){
+    const a=node("article",null,"detail");a.append(node("small",[selected===unlocated?e.country:null,types[e.type]||e.type,states[e.status]].filter(Boolean).join(" · ")),node("h3",e.title),node("p",[[e.schedule.local_date||"日期待定",e.schedule.end_date].filter(Boolean).join(" 至 "),e.schedule.local_time||"时间待公布"].join("  ")),node("small",e.subject_ids.map(i=>get("subjects",i)?.name).filter(Boolean).join("、")));
     const img=imageFor(e);if(img)a.append(img);if(e.summary)a.append(node("p",e.summary));for(const i of e.source_record_ids||[]){const r=get("records",i),url=safeUrl(r?.source_url);if(url){const link=node("a",r.source_name);link.href=url;link.target="_blank";link.rel="noopener noreferrer";a.append(link)}}list.append(a)
    }}
   }
  }else{
   list.append(node("div",groups.length+" 座城市 · "+groups.reduce((n,g)=>n+g.events.length,0)+" 场活动","sectionlabel"));
   for(const {c,events} of groups){const row=button("",()=>route(c.id,false),"row"),names=node("span"),num=node("em",events.length+" 场");names.append(node("strong",c.name),node("span",[c.original_name,c.country||c.country_code].filter(Boolean).join(" / "),"meta"));num.append(node("b","›"));row.append(names,num);list.append(row)}
-  if(!groups.length)list.append(node("p","没有匹配活动","meta"));
+  if(withoutCity.length)list.append(button("未标注城市 · "+withoutCity.length+" 项",()=>route(unlocated.id,true),"row"));
+  if(!groups.length&&!withoutCity.length)list.append(node("p","没有匹配活动","meta"));
  }
  $("#tip").hidden=true;$("#pins").replaceChildren();pins=[];
  for(const {c,events} of groups){
@@ -67,7 +88,7 @@ async function loadCityBoundary(){
 }
 function readRoute(){
  const params=new URLSearchParams(location.hash.slice(1)),c=get("cities",params.get("city"));
- const old=chosen;chosen=c?.id||"";details=params.get("view")==="events";
+ const old=chosen;chosen=c?.id||(params.get("city")===unlocated.id?unlocated.id:"");details=params.get("view")==="events";
  if(chosen!==old){if(!old&&chosen)prior=[[camera.lon,camera.lat],liveMap?zoom:worldZoom()+Math.log2(camera.scale)];
   activeBoundary=c?.boundary?.geometry||null;if(c)focusAt(c.coordinates,12);else if(prior)focusAt(...prior);
   liveMap?.boundary(activeBoundary);
@@ -114,7 +135,7 @@ $("#plus").onclick=()=>zoomBy(1.5);$("#minus").onclick=()=>zoomBy(1/1.5);$("#res
  if(chosen){prior=[worldCenter,worldZoom()];location.hash=""}
  else focusAt(worldCenter,worldZoom());
 };
-if(!db.demo)$("#window").value="default";
+$("#window").value="all";
 $("#sample").textContent=db.demo?"示例活动":"公开活动";readRoute();
 const requestedMode=new URLSearchParams(location.search).get("map");
 switchMode(Object.hasOwn(views,requestedMode)?requestedMode:"mapbox");
