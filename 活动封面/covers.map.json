@@ -1,0 +1,181 @@
+{
+  "_comment": "封面映射表。顺序即优先级：一条活动被前面的规则命中后不再参与后续匹配。改完跑 node tools/gen-covers.js",
+  "covers": [
+    {
+      "file": "01_复仇者联盟5-全球巡回宣传(拉斯维加斯·CCXP·黄金海岸·伦敦).jpg",
+      "key": "复仇者联盟5 · 全球巡回宣传",
+      "kind": "电影海报",
+      "credit": "Marvel Studios 官方物料（转载）",
+      "generated": false,
+      "match": ["拉斯维加斯", "CCXP", "黄金海岸", "伦敦"]
+    },
+    {
+      "file": "02_复仇者联盟5-上海影迷盛典(12-10 浦发银行东方体育中心).jpg",
+      "key": "复仇者联盟5 · 上海影迷盛典",
+      "kind": "活动公告海报",
+      "credit": "漫威影业官方活动公告",
+      "generated": false,
+      "match": ["上海影迷盛典"]
+    },
+    {
+      "file": "03_复仇者联盟5-中国内地上映(12-16).jpg",
+      "key": "复仇者联盟5 · 中国内地上映",
+      "kind": "定档海报",
+      "credit": "内地定档官宣",
+      "generated": false,
+      "match": ["中国内地院线上映"]
+    },
+    {
+      "file": "04_复仇者联盟5-美国上映(12-18).jpg",
+      "key": "复仇者联盟5 · 美国上映",
+      "kind": "正式海报",
+      "credit": "北美正式海报",
+      "generated": false,
+      "match": ["美国院线上映"]
+    },
+    {
+      "file": "05_复仇者联盟5-D23金卡放映(洛杉矶+奥兰多 12-17).jpg",
+      "key": "复仇者联盟5 · D23 金卡放映",
+      "kind": "放映海报",
+      "credit": "影片官方群像（放映无专属主视觉）",
+      "generated": false,
+      "match": ["D23"]
+    },
+    {
+      "file": "06_2026 SBS歌谣大战(12-24、25 高阳KINTEX).jpg",
+      "key": "2026 SBS 歌谣大战",
+      "kind": "活动主视觉",
+      "credit": "SBS 官方",
+      "generated": false,
+      "match": ["SBS"]
+    },
+    {
+      "file": "07_2026 MAMA AWARDS(大阪京瓷巨蛋 11-20、21).jpg",
+      "key": "2026 MAMA AWARDS",
+      "kind": "活动主视觉",
+      "credit": "CJ ENM / MAMA 官方",
+      "generated": false,
+      "match": ["MAMA"]
+    },
+    {
+      "file": "08_2026 Melon Music Awards(首尔高尺天空巨蛋).jpg",
+      "key": "2026 Melon Music Awards",
+      "kind": "活动主视觉",
+      "credit": "Melon 官方",
+      "generated": false,
+      "match": ["Melon"]
+    },
+    {
+      "file": "09_HOLIDAY HOUSE快闪(首尔、高雄、北京、上海、深圳、台北、香港).jpg",
+      "key": "HOLIDAY HOUSE 快闪",
+      "kind": "主题主视觉",
+      "credit": "HYBE Season's Greetings 主视觉",
+      "generated": false,
+      "match": ["HOLIDAY HOUSE"]
+    },
+    {
+      "file": "10_BTS ARIRANG曼谷演唱会(12-03、05、06).jpg",
+      "key": "BTS ARIRANG · 曼谷演唱会",
+      "kind": "巡演海报",
+      "credit": "HYBE / Weverse 官方",
+      "generated": false,
+      "match": ["BTS.*曼谷.*演唱会"]
+    },
+    {
+      "file": "11_BTS曼谷快闪(Siam Paragon 11-25起).jpg",
+      "key": "BTS · 曼谷快闪",
+      "kind": "巡演主视觉",
+      "credit": "ARIRANG 巡演主视觉（快闪无单独海报）",
+      "generated": false,
+      "match": ["BTS.*快闪"]
+    },
+    {
+      "file": "12_BTS ARIRANG新加坡演唱会(12-17、19、20、22).jpg",
+      "key": "BTS ARIRANG · 新加坡演唱会",
+      "kind": "巡演海报",
+      "credit": "HYBE / Weverse 官方",
+      "generated": false,
+      "match": ["BTS.*新加坡"]
+    },
+    {
+      "file": "13_ENHYPEN BLOOD SAGA日本站(东京巨蛋12-01、02 + 名古屋12-26、27).jpg",
+      "key": "ENHYPEN BLOOD SAGA · 日本站",
+      "kind": "巡演日程海报",
+      "credit": "ENHYPEN / Weverse 官方",
+      "generated": false,
+      "match": ["ENHYPEN"]
+    },
+    {
+      "file": "14_LE SSERAFIM马尼拉快闪(SM Mall of Asia 11-20起).jpg",
+      "key": "LE SSERAFIM · 马尼拉快闪",
+      "kind": "快闪主视觉",
+      "credit": "HYBE / Weverse 官方",
+      "generated": false,
+      "match": ["LE SSERAFIM"]
+    },
+    {
+      "file": "15_两京十五日(剧集巡游扬州+11-20开播).jpg",
+      "key": "两京十五日",
+      "kind": "剧集海报",
+      "credit": "剧集官方",
+      "generated": false,
+      "match": ["两京十五日"]
+    },
+    {
+      "file": "16_小城良方(庆功宴).jpg",
+      "key": "小城良方",
+      "kind": "剧集海报",
+      "credit": "豆瓣剧集条目",
+      "generated": false,
+      "match": ["小城良方"]
+    },
+    {
+      "file": "17_今天是太阳雨(11-06开播直播).jpg",
+      "key": "今天是太阳雨",
+      "kind": "官宣单人海报",
+      "credit": "湖南卫视 / 芒果TV",
+      "generated": false,
+      "match": ["今天是太阳雨"]
+    },
+    {
+      "file": "18_玉簟秋(11-07收官礼).jpg",
+      "key": "玉簟秋",
+      "kind": "杀青海报",
+      "credit": "湖南卫视 / 芒果TV",
+      "generated": false,
+      "match": ["玉簟秋"]
+    },
+    {
+      "file": "19_疾风劲草(12-01主创直播+12-04开播).jpg",
+      "key": "疾风劲草",
+      "kind": "剧集海报",
+      "credit": "豆瓣剧集条目",
+      "generated": false,
+      "match": ["疾风劲草"]
+    },
+    {
+      "file": "20_云初令(上生新所大屏+12-09-18-00开播).jpg",
+      "key": "云初令",
+      "kind": "双人剧情海报",
+      "credit": "爱奇艺官方",
+      "generated": false,
+      "match": ["云初令"]
+    },
+    {
+      "file": "21_此刻的生活(12-03开播+大结局点映).jpg",
+      "key": "此刻的生活",
+      "kind": "剧集海报",
+      "credit": "豆瓣剧集条目",
+      "generated": false,
+      "match": ["此刻的生活"]
+    },
+    {
+      "file": "22_2026爱奇艺尖叫之夜(澳门银河综艺馆 12-05 红毯+盛典).jpg",
+      "key": "2026 爱奇艺尖叫之夜",
+      "kind": "盛典主视觉",
+      "credit": "爱奇艺官方",
+      "generated": false,
+      "match": ["尖叫之夜"]
+    }
+  ]
+}
